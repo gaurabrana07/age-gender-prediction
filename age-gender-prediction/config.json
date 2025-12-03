@@ -1,0 +1,73 @@
+{
+    "project_name": "age-gender-prediction",
+    "version": "1.0.0",
+    "description": "Production-grade Age & Gender Prediction System using Deep Learning",
+    
+    "data": {
+        "raw_dir": "data/raw",
+        "processed_dir": "data/processed",
+        "image_size": 224,
+        "train_split": 0.7,
+        "val_split": 0.15,
+        "test_split": 0.15
+    },
+    
+    "model": {
+        "backbone": "efficientnet_b0",
+        "pretrained": true,
+        "num_age_classes": 1,
+        "num_gender_classes": 2,
+        "dropout": 0.3,
+        "freeze_backbone": false
+    },
+    
+    "training": {
+        "batch_size": 32,
+        "num_epochs": 50,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine",
+        "warmup_epochs": 5,
+        "mixed_precision": true,
+        "gradient_clip": 1.0,
+        "early_stopping_patience": 10
+    },
+    
+    "augmentation": {
+        "horizontal_flip_prob": 0.5,
+        "rotation_limit": 15,
+        "brightness_limit": 0.2,
+        "contrast_limit": 0.2,
+        "noise_prob": 0.3,
+        "cutout_prob": 0.3,
+        "cutout_size": 0.2
+    },
+    
+    "loss": {
+        "age_weight": 1.0,
+        "gender_weight": 1.0,
+        "age_loss": "mae",
+        "gender_loss": "cross_entropy"
+    },
+    
+    "inference": {
+        "batch_size": 1,
+        "mc_dropout_samples": 10,
+        "confidence_threshold": 0.7
+    },
+    
+    "export": {
+        "onnx_opset": 14,
+        "quantize": true,
+        "optimize": true
+    },
+    
+    "webapp": {
+        "backend_host": "0.0.0.0",
+        "backend_port": 8000,
+        "frontend_port": 3000,
+        "max_upload_size_mb": 10,
+        "webcam_fps": 15,
+        "history_length": 30
+    }
+}
